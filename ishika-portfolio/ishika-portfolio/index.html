@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ishika Jain media portfolio</title>
+<meta name="description" content="One-page scrolling student portfolio of photography and motion graphics projects: product, portrait, commercial and style-study photographs plus a kinetic typography piece and a perfume social media banner. Scroll through an introduction, project write-ups with images, and links to the final motion files. Rose-toned, gallery-style layout. Also called a portfolio website or course portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky top nav, then a quiet hero, then alternating image/text project rows; motion projects as wide link panels. */
+:root{
+  --bg:#fbf6f7; --surface:#f3e9ec; --fg:#2b1f25; --muted:#6d5b63; --line:#e3d3d8; --accent:#a8325a; --on-accent:#fff;
+  --font-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --font-body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171114;--surface:#241a1f;--fg:#f4ebee;--muted:#b9a6ae;--line:#3a2b32;--accent:#ec8fae;--on-accent:#2a0f1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171114;--surface:#241a1f;--fg:#f4ebee;--muted:#b9a6ae;--line:#3a2b32;--accent:#ec8fae;--on-accent:#2a0f1a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:68rem;margin-inline:auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+nav strong{font-family:var(--font-display);font-size:1.05rem}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--muted)}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;text-wrap:balance;margin:0}
+.hero{padding-block:clamp(3rem,9vw,6.5rem) clamp(2.5rem,6vw,4rem)}
+h1{font-size:clamp(3rem,10vw,7rem);letter-spacing:-.03em;font-weight:700;margin-top:1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.meta div{min-width:0}
+.meta dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.meta dd{margin:0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;padding:.7rem 1.2rem;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.intro{background:var(--surface);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:clamp(3rem,7vw,5rem)}
+.intro .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem 4rem}
+.intro h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.intro p{margin:0;font-size:1.15rem;max-width:42rem}
+.section-head{padding-top:clamp(3.5rem,8vw,6rem);padding-bottom:1rem}
+.section-head h2{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.025em;margin-top:.5rem}
+.project{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,4.5rem);align-items:start;padding-block:clamp(2.5rem,6vw,4.5rem);border-top:1px solid var(--line)}
+.project.flip .media{order:2}
+.kind{font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.project h3{font-size:clamp(1.7rem,4vw,2.5rem);margin-top:.35rem;letter-spacing:-.015em}
+.ptitle{margin:.9rem 0 0;font-size:1.05rem}
+.ptitle b,.doclabel b{font-weight:700}
+.doclabel{margin:1.25rem 0 .75rem;font-size:.95rem;color:var(--muted)}
+.copy p{margin:1.1rem 0 0;max-width:38rem}
+.copy .folder{margin-top:1.5rem}
+.hint{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-bottom:.6rem}
+.media{display:grid;gap:1rem;min-width:0}
+.media.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.media img{display:block;width:100%;height:auto;border-radius:4px;background:var(--surface)}
+.motion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+.panel{background:var(--surface);padding:clamp(1.5rem,4vw,2.5rem);display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.panel h3{font-size:clamp(1.6rem,3.6vw,2.2rem)}
+.panel p{margin:0}
+.panel .hint{margin:.4rem 0 -.5rem}
+.panel .btn{align-self:flex-start;margin-top:0;max-width:100%;overflow-wrap:anywhere}
+.panel .fileline{font-size:.95rem;color:var(--muted)}
+footer{margin-top:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--line);padding-block:2rem 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){
+  .intro .grid,.project,.motion{grid-template-columns:minmax(0,1fr)}
+  .project.flip .media{order:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<nav><div class="wrap"><strong>Ishika Jain</strong>
+<ul><li><a href="#intro">Introduction</a></li><li><a href="#photography">Photography</a></li><li><a href="#motion">Motion graphics</a></li></ul></div></nav>
+
+<header class="wrap hero">
+  <div class="label">Media Portfolio</div>
+  <h1>Ishika Jain</h1>
+  <dl class="meta">
+    <div><dt>Student Name</dt><dd>Ishika Jain</dd></div>
+    <div><dt>Course</dt><dd>GrC 3020: Digital Photography and Motion Graphics</dd></div>
+    <div><dt>Shared folder</dt><dd><span class="hint">Click to view the shared folder</span><a class="btn" href="https://cpslo-my.sharepoint.com/:f:/r/personal/ijain04_calpoly_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fijain04%5Fcalpoly%5Fedu%2FDocuments%2FMedia%20Portfolio&amp;share=cgramllJF%2DyaRaJ9eYLFZTLsEgUDxhrGE%5F3jPvliJXSuvVKqiQ" target="_blank" rel="noopener">Media Portfolio ↗</a></dd></div>
+  </dl>
+</header>
+
+<section class="intro" id="intro"><div class="wrap grid">
+  <h2>Introduction with final reflection</h2>
+  <p>This portfolio showcases my learning and growth in photography and motion graphics throughout this course. Each project taught me something new, and I was able to learn photography from scratch, from using a DSLR and adjusting focus, ISO, and shutter speed to understanding composition, lighting, and visual planning. The motion graphics projects helped me explore timing, movement, and visual storytelling. I also got the opportunity to experiment with different techniques and see how small creative decisions can make a big difference in the final outcome. Overall, I have become more confident in my creative decisions and learned to approach each project with more thought and intention. Looking back, I can see how much I have improved and how each project helped me build new skills.</p>
+</div></section>
+
+<main class="wrap">
+<div class="section-head" id="photography"><div class="label">Portfolio</div><h2>Photography</h2></div>
+
+<article class="project">
+  <div class="copy">
+    <div class="kind">1. Product Photography</div>
+    <h3>La Vie en Rose</h3>
+    <p class="ptitle"><b>Project Title:</b> La Vie en Rose</p>
+    <p class="doclabel"><b>Physical Presentation Documentation:</b></p>
+    <p>For this project, I photographed a rose scented perfume bottle and wanted to create a soft, elegant product photograph. I used Photoshop for non-destructive editing, where I added a pink backdrop and flower petals to create a floral look that matched the perfume. I focused on the placement of the bottle, lighting, and overall composition to make the product stand out. Through this project, I learned how to use editing techniques to enhance a photograph while keeping it visually appealing. I also got a better understanding of how small details and props can make a difference in product photography. Experimenting with the pink background and petals helped me understand how colors and elements can set the mood of an image. Overall, this project helped me improve my Photoshop skills and think more creatively about product presentation. Also, this is the photograph which I revised.</p>
+    <p class="folder"><span class="hint">Click to view the full project folder</span><a class="btn" href="https://cpslo-my.sharepoint.com/:f:/r/personal/ijain04_calpoly_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fijain04%5Fcalpoly%5Fedu%2FDocuments%2FMedia%20Portfolio%2FProduct%20Photography&amp;share=cgrjQ67tdcWTS6KLJRldAeHmEgUDkRHvNG7ae0vuB%2D6CqewrVA" target="_blank" rel="noopener">Product Photography ↗</a></p>
+  </div>
+  <div class="media pair">
+    <img src="img/image1.jpeg" alt="Rose scented perfume bottle on a pink backdrop with flower petals" width="1200" height="1600">
+    <img src="img/image2.jpeg" alt="Second view of the La Vie en Rose perfume photograph" width="650" height="813">
+  </div>
+</article>
+
+<article class="project flip">
+  <div class="copy">
+    <div class="kind">2. Portrait Photography</div>
+    <h3>A Moment Between the Pages</h3>
+    <p class="ptitle"><b>Project Title:</b> A Moment Between the Pages</p>
+    <p class="doclabel"><b>Physical Presentation Documentation:</b></p>
+    <p>For this project, I worked on portrait photography and focused on capturing a creative, natural looking shot. I photographed a person holding a book, using flowers as props to add visual interest. I paid attention to composition, lighting, framing, and the background to make the subject stand out. This project helped me understand how natural lighting and simple props can add personality and tell a story through a photograph. One thing I would improve is refining smaller details, such as the hair and book cover, to make the final image look cleaner and more polished.</p>
+    <p class="folder"><span class="hint">Click to view the full project folder</span><a class="btn" href="https://cpslo-my.sharepoint.com/:f:/r/personal/ijain04_calpoly_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fijain04%5Fcalpoly%5Fedu%2FDocuments%2FMedia%20Portfolio%2FPortrait%20Photography&amp;share=cgpPDkQ%5FNINvRrJrTy3Rf8OpEgUDQDOfuvwoRkd2r3LcElntDw" target="_blank" rel="noopener">Portrait Photography ↗</a></p>
+  </div>
+  <div class="media"><img src="img/image3.jpeg" alt="Portrait of a person holding a book, with flowers as props" width="1200" height="1600"></div>
+</article>
+
+<article class="project">
+  <div class="copy">
+    <div class="kind">3. Commercial Photography</div>
+    <h3>Golden Hour</h3>
+    <p class="ptitle"><b>Project Title:</b> Golden Hour</p>
+    <p class="doclabel"><b>Physical Presentation Documentation</b></p>
+    <p>For this project, I worked on product photography and photographed a pair of traditional earrings. My goal was to highlight the details of the jewelry while creating an elegant and clean composition. I used flowers as props and focused on the placement of the earrings, lighting, and shadows to make the product stand out. I learned how lighting can bring out the details and textures of a product, especially when working with reflective surfaces like gold. One thing I would improve is controlling the shadows and reflections to make the image look more balanced and polished. Overall, this project helped me understand product styling and how to make a product visually appealing through photography.</p>
+    <p class="folder"><span class="hint">Click to view the full project folder</span><a class="btn" href="https://cpslo-my.sharepoint.com/:f:/r/personal/ijain04_calpoly_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fijain04%5Fcalpoly%5Fedu%2FDocuments%2FMedia%20Portfolio%2FCommercial%20Photography&amp;share=cgpSHmC0AI5fQ5bFdIy57mFnEgUDKG%5FrYrnbwK4DSqVtvPFukQ" target="_blank" rel="noopener">Commercial Photography ↗</a></p>
+  </div>
+  <div class="media"><img src="img/image4.jpeg" alt="Pair of traditional gold earrings styled with flowers" width="1600" height="1066"></div>
+</article>
+
+<article class="project flip">
+  <div class="copy">
+    <div class="kind">4. Style Study</div>
+    <h3>Sound in Simplicity</h3>
+    <p class="ptitle"><b>Project Title:</b> Sound in Simplicity</p>
+    <p class="doclabel"><b>Physical Presentation Documentation:</b></p>
+    <p>For this project, I photographed a pair of wireless earbuds along with their charging case. My goal was to create a simple and clean product photograph that highlighted the product. I focused on the positioning of the earbuds, lighting, shadows, and background to make the product stand out. This project helped me understand how lighting and angles can affect the overall look of a photograph. I also learned the importance of keeping the composition simple without adding too many distracting elements. If I were to improve this photograph, I would experiment with different background colors to make the product stand out more and give the image a more interesting look.</p>
+    <p class="folder"><span class="hint">Click to view the full project folder</span><a class="btn" href="https://cpslo-my.sharepoint.com/:f:/r/personal/ijain04_calpoly_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fijain04%5Fcalpoly%5Fedu%2FDocuments%2FMedia%20Portfolio%2FStyle%20Study&amp;share=cgpljau2BMOSSa6UvOH2MIpYEgUDQyTHJHBXpRoTdiIZXbLPxQ" target="_blank" rel="noopener">Style Study ↗</a></p>
+  </div>
+  <div class="media"><img src="img/image5.jpeg" alt="Wireless earbuds and charging case on a simple background" width="1024" height="768"></div>
+</article>
+
+<div class="section-head" id="motion"><div class="label">Portfolio</div><h2>Motion Graphics</h2></div>
+<div class="motion" style="padding-bottom:1rem">
+  <article class="panel">
+    <div class="kind">1. Kinetic Typography</div>
+    <h3>Keep Moving</h3>
+    <p><b>Project Title:</b> Keep Moving</p>
+    <p class="fileline"><b>Final Motion File:</b></p>
+    <span class="hint">Click to view the final motion file</span><a class="btn" href="https://cpslo-my.sharepoint.com/:v:/r/personal/ijain04_calpoly_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fijain04_calpoly_edu%2FDocuments%2FMedia%20Portfolio%2FKinetic%20Typography%2FLab%209%20ishika.mp4&amp;nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;share=cQoW14OmYEJbSr1IhIvZVHxKEgUDbJZs3jwMEzBwZTVR5UaPDw" target="_blank" rel="noopener">Lab 9 ishika.mp4 ↗</a>
+    <p>For my kinetic typography project, I animated the phrase "Busy Streets of New York." My visual plan was to capture the busy nightlife of a big city, with crowded roads, moving traffic, and people constantly using their phones. One of the most challenging parts was directing the subjects while recording multiple video shots, as sometimes they moved too fast or too slowly. I had to guide them to maintain a particular speed so that the footage matched my visual plan. After recording, I edited the clips in After Effects, used rotoscoping, and added text animations using scale, fade-ins, timing, and easing. I focused on making sure the text movement matched the subject's actions in the videos. This project helped me understand how timing and movement can work together to tell a story. If I were to improve anything, I would spend more time refining the transitions to make them smoother.</p>
+  </article>
+  <article class="panel">
+    <div class="kind">2. Commercial Social Media Banner</div>
+    <h3>La Vie En Rose Campaign</h3>
+    <p><b>Project Title:</b> La Vie En Rose Campaign</p>
+    <p class="fileline"><b>Final Motion File:</b></p>
+    <span class="hint">Click to view the final motion file</span><a class="btn" href="https://cpslo-my.sharepoint.com/:v:/r/personal/ijain04_calpoly_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fijain04_calpoly_edu%2FDocuments%2FMedia%20Portfolio%2FCommercial%20Sns%20Banner%2Fishika%20SNS%20Composition.mp4&amp;nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;share=cQolrN2bx6fHS5fry6VFgxXFEgUDnxpTkaMi3dJh8gyFPmUhZQ" target="_blank" rel="noopener">ishika SNS Composition.mp4 ↗</a>
+    <p>For this project, I created a commercial sns banner for Giorgio Armani My Way perfume as part of a campaign called La Vie en Rose. I used rose petals throughout the video to represent the perfume's rose scent and create a soft, elegant visual theme. I focused on the product placement, composition, lighting, and movement of the petals to highlight the perfume. This project helped me understand how visual elements can communicate a product's fragrance and identity without using many words. I also learned how to create a cohesive campaign by connecting the product with its visual theme.</p>
+  </article>
+</div>
+</main>
+
+<footer><div class="wrap">Ishika Jain · GrC 3020: Digital Photography and Motion Graphics</div></footer>
+
+</body>
+</html>
